@@ -31,7 +31,10 @@ if (!product) {
       </div>
       <div class="col-md-6">
         <span class="badge category-badge mb-2">${product.category}</span>
-        <h3 class="fw-bold">${product.name}</h3>
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <h3 class="fw-bold mb-0">${product.name}</h3>
+          <div id="detailFavorite">${favoriteButton(product.id)}</div>
+        </div>
         <div class="rating-stars mb-2">
           ${renderStars(product.rating)}
           <small class="text-muted ms-1">${product.rating} | ${product.sold.toLocaleString("id-ID")} terjual</small>
@@ -55,7 +58,6 @@ if (!product) {
           </button>
           <button class="btn btn-primary btn-lg flex-fill" type="button" id="buyButton">Beli Sekarang</button>
         </div>
-        <div class="mt-3" id="detailFavorite">${favoriteButton(product.id)}</div>
       </div>
     </div>`;
 

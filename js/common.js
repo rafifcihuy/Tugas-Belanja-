@@ -78,7 +78,6 @@ const bindFavoriteButtons = (container, onChange) => {
     try {
       const active = toggleFavorite(button.dataset.id);
       if (active) showFavoriteAddedConfirmation();
-      else showToast("Produk dihapus dari favorit");
       if (onChange) onChange();
     } catch (error) {
       showToast("Favorit tidak dapat disimpan. Silakan coba lagi.", "danger");

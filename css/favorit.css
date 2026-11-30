@@ -63,17 +63,6 @@
   color: var(--brand-main);
 }
 
-.toast-undo {
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.toast-undo:disabled {
-  opacity: 0.6;
-  text-decoration: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fav-item,
   .favorite-toggle {

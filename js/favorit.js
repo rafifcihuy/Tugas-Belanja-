@@ -34,12 +34,6 @@ const renderFavorites = () => {
   favCount.textContent = favorites.length ? `${favorites.length} produk disimpan` : "Belum ada yang disimpan";
 };
 
-const showUndoToast = (product) => {
-  showToast(
-    `${escapeHTML(product.name)} dihapus dari favorit<button type="button" class="btn btn-link btn-sm toast-undo p-0 ms-2" data-id="${product.id}">Urungkan</button>`
-  );
-};
-
 favoriteGrid.addEventListener("click", (event) => {
   const heart = event.target.closest(".favorite-toggle");
 
@@ -59,7 +53,6 @@ favoriteGrid.addEventListener("click", (event) => {
         return;
       }
       renderFavorites();
-      showUndoToast(product);
     }, 280);
     return;
   }
@@ -67,17 +60,6 @@ favoriteGrid.addEventListener("click", (event) => {
   const button = event.target.closest(".add-to-cart");
   if (!button) return;
   addToCartWithEffect(button.dataset.id, 1, button);
-});
-
-document.addEventListener("click", (event) => {
-  const undo = event.target.closest(".toast-undo");
-  if (!undo) return;
-  const id = Number(undo.dataset.id);
-  undo.disabled = true;
-  if (!isFavorite(id)) toggleFavorite(id);
-  renderFavorites();
-  const toastElement = undo.closest(".toast");
-  if (toastElement) bootstrap.Toast.getOrCreateInstance(toastElement).hide();
 });
 
 addAllButton.addEventListener("click", () => {
